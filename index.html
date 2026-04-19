@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekinciler Halk Pazarı</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+header{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:18px;
+    font-size:26px;
+    font-weight:bold;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    padding:15px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    cursor:pointer;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3{
+    text-align:center;
+    margin:8px 0 0 0;
+}
+
+.price{
+    text-align:center;
+    color:green;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+/* büyütme ekranı */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    z-index:1000;
+}
+
+.modal img{
+    width:90%;
+    max-width:500px;
+    display:block;
+    margin:80px auto;
+    border-radius:10px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:25px;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>Ekinciler Halk Pazarı</header>
+
+<div class="container">
+
+<div class="card" onclick="openImg(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg">
+    <h3>Elma</h3>
+    <div class="price">25 ₺ / kg</div>
+</div>
+
+<div class="card" onclick="openImg(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Orange-Fruit-Pieces.jpg">
+    <h3>Portakal</h3>
+    <div class="price">20 ₺ / kg</div>
+</div>
+
+<div class="card" onclick="openImg(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Bright_red_tomato_and_cross_section02.jpg">
+    <h3>Domates</h3>
+    <div class="price">18 ₺ / kg</div>
+</div>
+
+<div class="card" onclick="openImg(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Cucumber.jpg">
+    <h3>Salatalık</h3>
+    <div class="price">15 ₺ / kg</div>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal" onclick="closeImg()">
+    <span class="close">&times;</span>
+    <img id="bigImg">
+</div>
+
+<script>
+function openImg(el){
+    document.getElementById("modal").style.display="block";
+    document.getElementById("bigImg").src = el.querySelector("img").src;
+}
+
+function closeImg(){
+    document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
